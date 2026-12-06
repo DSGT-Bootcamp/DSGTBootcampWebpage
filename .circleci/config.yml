@@ -9,7 +9,8 @@ jobs:
       - image: cimg/node:20.19.0
     working_directory: ~/repo
     steps:
-      - checkout
+      - checkout:
+          method: full
       # install dependencies
       - run:
           name: Install Dependencies
@@ -22,7 +23,8 @@ jobs:
       - image: cimg/node:20.19.0
     working_directory: ~/repo
     steps:
-      - checkout
+      - checkout:
+          method: full
       - run:
           name: Netlify deployment
           command: curl -X POST -d {} ${hook}
